@@ -26,7 +26,7 @@ body:not(.inner) .hero header{color:inherit;margin:0 5%;height:88px;border-color
 body:not(.inner) .hero:not(.menuOpen) nav .ghost{background:transparent;border:1px solid #fff9;border-radius:33px}
 body:not(.inner) .hero:not(.menuOpen) nav .ghost:hover{background:var(--paper);color:var(--ink)}
 body:not(.inner) .hero:not(.menuOpen) .mobileNav{color:inherit}
-.hero .heroCopy{position:absolute;display:block;padding:0;left:5%;bottom:12%;pointer-events:none}
+body:not(.inner) .hero .heroCopy{position:absolute;display:block;padding:0;left:5%;bottom:12%;pointer-events:none}
 .hero .heroCopy h1{font:normal min(19vw,36svh,365px)/.98 'Times New Roman',serif;letter-spacing:-.087em;margin:0 0 .11em -.046em}
 .hero .heroCopy h1 i{font-style:italic}.hero .heroCopy h1:after{background:#ffdf89;width:.054em;height:.054em;margin-left:.083em}
 .hero .heroCopy p{font-size:clamp(17px,1.6vw,30px);color:inherit;max-width:none}
@@ -43,8 +43,8 @@ body:not(.inner) .hero:not(.menuOpen) .mobileNav{color:inherit}
 .postcards .dusk img{aspect-ratio:4/5;object-fit:cover}
 .postcards details p{font-size:14px;line-height:1.85;margin:14px 0}.postcards details summary{font-size:16px}
 .postcards .wide img{aspect-ratio:2.32;object-fit:cover;object-position:center}
-@media(max-width:850px){body:not(.inner) .hero{height:80svh;min-height:510px}body:not(.inner) .hero header{height:70px}.hero .mark{font-size:35px}.hero .heroCopy{bottom:22%}.hero .heroCopy h1{font-size:min(34vw,30svh)}.hero .heroCopy p{max-width:285px}.hero .rail{left:5%;justify-content:space-between}.hero .rail .circle{width:42px;height:42px}.hero .heroCopy small{font-size:10px;letter-spacing:.07em}.hero.menuOpen .heroCopy{visibility:hidden}.postcards .folio,.postcards .dusk{display:flex;flex-direction:column;align-items:stretch;gap:32px;margin:26px 0 42px}.postcards .folio article{padding:0}.postcards .wide img{aspect-ratio:1.4}.postcards .dusk img{aspect-ratio:1}.postcards h2{font-size:14vw}.postcards figcaption em{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.hero>img.on{animation:none}}</style>
+@media(max-width:850px){body:not(.inner) .hero{height:80svh;min-height:510px}body:not(.inner) .hero header{height:70px}.hero .mark{font-size:35px}body:not(.inner) .hero .heroCopy{bottom:22%}.hero .heroCopy h1{font-size:min(34vw,30svh)}.hero .heroCopy p{max-width:285px}.hero .rail{left:5%;justify-content:space-between}.hero .rail .circle{width:42px;height:42px}.hero .heroCopy small{font-size:10px;letter-spacing:.07em}.hero.menuOpen .heroCopy{visibility:hidden}.postcards .folio,.postcards .dusk{display:flex;flex-direction:column;align-items:stretch;gap:32px;margin:26px 0 42px}.postcards .folio article{padding:0}.postcards .wide img{aspect-ratio:1.4}.postcards .dusk img{aspect-ratio:1}.postcards h2{font-size:14vw}.postcards figcaption em{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hero>img.on{animation:none}}.inner .hero .heroCopy{display:none!important}</style>
 
 
 </head><body>
