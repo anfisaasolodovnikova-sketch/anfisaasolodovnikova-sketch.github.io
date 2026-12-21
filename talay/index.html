@@ -47,7 +47,7 @@ body:not(.inner) .hero .heroCopy{position:absolute;display:block;padding:0;left:
 @media(prefers-reduced-motion:reduce){.hero>img.on{animation:none}}.inner .hero .heroCopy{display:none!important}</style>
 
 
-</head><body>
+<style>@media(max-width:950px),(pointer:coarse){dialog::backdrop{backdrop-filter:none}.inner .detail .villaPhoto{position:relative;top:auto}.room:hover img,.explore a:hover img{transform:none}dialog :is(input,select){font-size:16px}}</style></head><body>
 <section class="hero" id="top"><header><a class="mark" href="./">Talay</a><nav><a class="desktopLink" href="?page=villas">Villas</a><a class="desktopLink" href="?page=dining">Dining</a><a class="desktopLink" href="?page=experiences">Experiences</a><a class="desktopLink" href="?page=island">Island</a><a class="desktopLink" href="?page=arrival">Arrival</a><a class="desktopLink" href="?page=faq">FAQ</a><a class="ghost" href="?page=stay">Plan a stay ↗</a><button class="mobileNav" aria-expanded="false">Menu</button></nav></header>
 <div class="heroCopy"><small>Koh Phangan, Thailand &nbsp; / &nbsp; Hotel concept</small><h1>Tala<i>y</i></h1><p>Three villas on the sunset side of the island.</p></div><div class="rail"><span class="micro" id="caption" aria-live="polite"></span><div class="arrows"><button class="circle" aria-label="Previous photo">←</button><button class="circle" aria-label="Next photo">→</button></div></div></section>
 <main><form class="booking" id="dates"><button class="dateBox" type="button" id="inBtn" aria-haspopup="dialog">Check in<span></span></button><input type="date" id="arr" hidden required><button class="dateBox" type="button" id="outBtn" aria-haspopup="dialog">Check out<span></span></button><input type="date" id="dep" hidden required><label>Guests<select id="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label><button class="cta">Find a villa <span>↗</span></button></form>
@@ -66,8 +66,8 @@ let pics=['Infinity pool','Garden Villa','Sea Loft','Pool House','Breakfast','Th
 
 if(typeof scenes!=='undefined'){photos[0]=scenes[0];photos[3]=scenes[1];photos[8]=scenes[2]}
 let gallery=[3,0,8],coast=gallery.map(i=>pics[i]);
-if(!new URLSearchParams(location.search).has('page')||new URLSearchParams(location.search).get('page')==='home')gallery.forEach((photo,i)=>{let im=new Image;im.alt=coast[i];im.onerror=()=>{im.onerror=null;im.src=photos[0];coast[i]='Villa concept';go(slide)};im.src=photos[photo];hero.append(im)});
-$('#morning').src=photos[4];
+if(!new URLSearchParams(location.search).has('page')||new URLSearchParams(location.search).get('page')==='home')gallery.forEach((photo,i)=>{let im=new Image;im.decoding="async";im.fetchPriority=i?"low":"high";im.alt=coast[i];im.onerror=()=>{im.onerror=null;im.src=photos[0];coast[i]='Villa concept';go(slide)};im.src=photos[photo];hero.append(im)});
+$('#morning').loading='lazy';$('#morning').src=photos[4];
 function go(i){slide=(i+3)%3;hero.querySelectorAll('img').forEach((el,k)=>el.classList.toggle('on',slide===k));$('#caption').textContent='0'+(slide+1)+' / 03 · '+coast[slide]}go(0);
 $('.arrows').firstElementChild.onclick=()=>go(slide-1);$('.arrows').lastElementChild.onclick=()=>go(slide+1);let x;hero.ontouchstart=e=>x=e.touches[0].clientX;hero.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>60)go(slide-Math.sign(dx))};
 const baht=v=>'฿'+v.toLocaleString('en-US'),day=86400000,iso=t=>new Date(t).toISOString().slice(0,10),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok'}).format(new Date);
@@ -84,7 +84,7 @@ const services=[
 let chosen=new Set();
 const cash=i=>services[i][1]*(i===3?1:Number(guests.value)),extras=()=>[...chosen].reduce((a,i)=>a+cash(i),0);
 services.slice(0,3).forEach(([name,rate,time,copy,alt],i)=>{let el=document.createElement('article');el.className='extra';el.innerHTML='<img loading="lazy" alt="'+alt+'"><small>'+time+'</small><h3>'+name+'</h3><p>'+copy+'</p><button class="choose" data-service="'+i+'"></button>';el.querySelector('img').src=photos[i+5];$('#activities').append(el)});
-$('#shore').src=photos[0];
+$('#shore').loading='lazy';$('#shore').src=photos[0];
 function sync(){document.querySelectorAll('.choose').forEach(b=>{let i=+b.dataset.service,on=chosen.has(i);b.setAttribute('aria-pressed',String(on));b.textContent=(on?'✓ Remove ':'+ Add ')+(i===3?'pickup':'session')+' · '+baht(cash(i));b.setAttribute('aria-label',services[i][0]+' '+b.textContent)});$('#selection span').textContent=guests.selectedOptions[0].textContent+' · '+(chosen.size?'Extras '+baht(extras()):'No extras selected');$('.booking .cta').firstChild.textContent=chosen.size?'View stay ':'Find a villa '}
 function toggle(i){if(chosen.has(i))chosen.delete(i);else chosen.add(i);sync()}
 document.querySelectorAll('.choose').forEach(b=>b.onclick=()=>toggle(+b.dataset.service));guests.onchange=sync;sync();
@@ -107,7 +107,7 @@ function preview(i){let [name,rate]=rooms[i];render('<div class="body summary"><
 const params=new URLSearchParams(location.search),slugs=['garden-villa','sea-loft','pool-house'],tabs=['breakfast','dinner','drinks'],pages={home:'Home',villas:'Villas',dining:'Dining',experiences:'Experiences',island:'Island',arrival:'Arrival',faq:'FAQ',stay:'Plan a stay',itinerary:'Stay preview'};
 slugs.forEach((s,i)=>pages[s]=rooms[i][0]);
 const route=Object.hasOwn(pages,params.get('page'))?params.get('page'):'home';
-rooms.forEach(([name,rate,max,spec],i)=>{let b=document.createElement('a');b.className='room';b.innerHTML='<span class="crop"><img alt="" src="'+photos[i===1?8:i+1]+'"></span><span class="line"><b>'+name+'</b><span>↗</span></span><p>'+spec+' · Sleeps '+max+'</p><strong>'+baht(rate)+' / night</strong>';b.href='?page='+slugs[i];$('.grid').append(b)});
+rooms.forEach(([name,rate,max,spec],i)=>{let b=document.createElement('a');b.className='room';b.innerHTML='<span class="crop"><img loading="lazy" decoding="async" alt="" src="'+photos[i===1?8:i+1]+'"></span><span class="line"><b>'+name+'</b><span>↗</span></span><p>'+spec+' · Sleeps '+max+'</p><strong>'+baht(rate)+' / night</strong>';b.href='?page='+slugs[i];$('.grid').append(b)});
 let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('appear');io.unobserve(e.target)}}));document.querySelectorAll('.room,.story article,.journal,.extra,.arrival article').forEach(el=>io.observe(el));
 function saveStay(){if(!arr.validity.valid||!dep.validity.valid)return;try{sessionStorage.setItem('talay-stay',JSON.stringify([arr.value,dep.value,guests.value,[...chosen]]))}catch{}}
 function restore(){try{let [a,b,g,items]=JSON.parse(sessionStorage.getItem('talay-stay'));if(a>=today&&b>a){arr.value=a;dep.value=b;update()}if(['1','2','3','4'].includes(g))guests.value=g;chosen=new Set(items.filter(v=>Number.isInteger(v)&&v>=0&&v<4))}catch{}sync()}
