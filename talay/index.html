@@ -150,7 +150,7 @@ binding.forEach((b,i)=>b.onclick=()=>{start=arr.valueAsNumber;end=dep.valueAsNum
 $('#prev').onclick=()=>{month--;paintCal()};$('#next').onclick=()=>{month++;paintCal()};
 cal.querySelectorAll('[data-part]').forEach((b,i)=>b.onclick=()=>part(i));
 $('.months').onclick=e=>{let n=Number(e.target.dataset.time);if(!n||e.target.disabled)return;if(!picking){start=n;end=null;picking=1;if(monthOf(n+day)>month+(innerWidth>700?1:0))month=monthOf(n+day);else month=monthOf(n)}else{end=n;picking=0}paintCal();if(end)$('#apply').focus({preventScroll:true});else cal.querySelector('.days button:enabled')?.focus({preventScroll:true})};
-$('#cancel').onclick=()=>cal.close();cal.onclick=e=>{if(e.target===cal&&e.target.getBoundingClientRect().left>e.clientX)cal.close()};
+$('#cancel').onclick=()=>cal.close();cal.onclick=e=>{if(e.target!==cal)return;const b=cal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)cal.close()};
 $('#apply').onclick=()=>{if(!end||end<=start)return;arr.value=iso(start);dep.value=iso(end);update();displayDates();saveStay();cal.close();if(route==='stay')list()};displayDates()
 
 </script></body></html>
