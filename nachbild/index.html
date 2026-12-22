@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nachbild — Residue 01</title><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23ff601f%22%2F%3E%3Cpath%20stroke%3D%22%23090909%22%20stroke-width%3D%223.6%22%20d%3D%22M6%2013v9m5-15v18m5-21v24m5-19v14m5-12v8%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f5f4ed;--red:#ff601f;--pad:clamp(18px,3vw,60px);font: bold clamp(11px,.93vw,16px)/1.2 'Courier New',monospace;text-transform:uppercase}button,a{color:inherit;text-transform:inherit;font:inherit;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:12px}button:hover,a:hover,:focus-visible{color:var(--red)}header,footer,.line{display:flex;align-items:center;justify-content:space-between}header,footer{position:absolute;inset:2.6vh var(--pad) auto;z-index:4;pointer-events:none}header button,footer button{pointer-events:auto}.logo{display:flex;align-items:center;gap:12px}.bars{height:34px;width:42px;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 9px);transform:skewY(-13deg)}.clock{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}i{display:inline-block;width:8px;height:8px;background:var(--red);border-radius:50%;margin-right:7px}.wave{display:flex;align-items:center;gap:3px;height:22px}.wave b{width:2px;height:7px;background:currentColor}.wave b:nth-child(even){height:16px}.wave b:nth-child(3){height:22px}.playing b{background:var(--red);animation:pulse .45s alternate infinite}.playing b:nth-child(even){animation-delay:-.32s}@keyframes pulse{to{transform:scaleY(.23)}}
+#entry{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;transition:opacity .55s;z-index:2;background:#090909 url(night.jpg) center/cover}canvas,#entry:after{position:absolute;inset:0;width:100%;height:100%}#entry:after{content:'';background:linear-gradient(#000c,transparent 23% 69%,#000e);pointer-events:none}.title{pointer-events:none;position:absolute;left:4%;width:92%;top:51%;transform:translateY(-50%);z-index:1}.title svg{width:100%;display:block;overflow:visible;height:clamp(100px,18vw,33vh);filter:drop-shadow(0 1px 5px #0001)}text{font:1000 135px Arial,sans-serif;letter-spacing:-2px;stroke-width:1.55}.title .line{margin:14px .4vw 0;text-shadow:0 1px 4px #000}.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:10%;z-index:2;text-align:center;white-space:nowrap;pointer-events:none}.hint svg{display:block;margin:auto auto 14px;width:90px;stroke:var(--red);fill:none;stroke-width:3;stroke-dasharray:240;animation:draw 3s infinite}@keyframes draw{0%{stroke-dashoffset:240}65%,100%{stroke-dashoffset:0}}footer{top:auto;bottom:2.6vh}.progress{display:flex;align-items:center;gap:14px}.track{width:12vw;height:3px;background:#555}.track div{height:100%;background:var(--red);width:0}em{font:normal 23px Arial;color:var(--red)}#cursor{position:absolute;pointer-events:none;border:1px solid var(--red);width:74px;height:74px;border-radius:50%;transform:translate(-50%,-50%);z-index:3;display:grid;place-items:center;color:var(--red);font:26px Arial}#cursor:before{content:'+'}#cursor[hidden],[hidden]{display:none!important}
+main{padding: max(100px,13vh) var(--pad) 28px;display:grid;grid-template-columns:42% 1fr;gap:4vw;align-items:start}.poster{background:linear-gradient(transparent 35%,#000b),url(night.jpg) center/cover;height:80vh;display:flex;flex-direction:column;justify-content:flex-end;padding:2vw;position:sticky;top:10vh}.poster strong,h1{font:bold 7vw/.95 Arial;letter-spacing:-.08em;margin:12px 0}.poster strong{color:var(--red);font-size:7.6vw}nav{display:flex;gap:2vw;margin:22px 0 10px}nav button{font:bold clamp(14px,1.4vw,25px) Arial;border-bottom:3px solid transparent}button[aria-pressed=true]:not(#audio){color:var(--red);border-color:currentColor}.set{display:flex;gap:2vw;align-items:center;border-top:1px solid #494949;padding:1.6vh 0}.set span{font: bold clamp(24px,2.7vw,60px)/1 Arial;letter-spacing:-.055em;text-transform:none}.set time{color:var(--red)}.bottom{border-top:1px solid #555;padding-top:12px;flex-wrap:wrap;gap:6px;margin-top:20px}small{color:#aaa;display:block;margin-top:12px}#schedule{animation:appear .5s}@keyframes appear{from{opacity:0;transform:translateY(12px)}}.mobile{display:none}
+@media(pointer:fine){#entry{cursor:none}}@media(pointer:coarse){#cursor{display:none}.mobile{display:inline}.desk{display:none}}@media(max-width:720px){.clock{display:none}.title svg{height:23vw}.title{width:94%;left:3%}.title .line{margin-top:9px}.hint{bottom:15%}main{display:block;padding-top:85px}.poster{position:static;height:32vh;padding:18px;margin-bottom:26px}.poster strong,h1{font-size:14vw}.set{gap:20px;padding:14px 0}nav{gap:20px}.bars{width:34px;height:27px}.track{width:23vw}}@media(max-height:500px){.hint svg{display:none}.hint{bottom:8%}.title svg{height:26vh}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="club.css?v=26"><header><button class="outline" id="again" hidden>↶ Back to intro</button><div class="logo"><div class="bars"></div>Berlin<br>DE — 01</div><div class="clock"><i></i><span id="clock"></span> CET</div><button id="audio" aria-pressed="false"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span id="label">Sound off</span></button></header>
+<section id="entry" data-face="1" tabindex="-1"><canvas></canvas><div class="title"><svg viewBox="0 0 1000 105" preserveAspectRatio="none" role="img" aria-label="Nachbild"><defs><linearGradient id="ink" x2="0" y2="1"><stop stop-color="#494949"/><stop offset=".48" stop-color="#141414"/><stop offset="1" stop-color="#020202"/></linearGradient><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="205" gradientTransform="translate(-400 40)"><stop stop-color="#fff"/><stop offset=".54" stop-color="#efeee7"/><stop offset="1" stop-color="#efeee7" stop-opacity="0"/></radialGradient></defs><path id="word" fill-rule="evenodd" d="M3.0 4.38H45.17L77.86 61.99H78.47V4.38H108.42V100.63H73.89L33.56 30.36H32.95V100.63H3.0V4.38ZM174.73 4.38H220.26L255.09 100.63H221.48L215.37 81.51V81.79H177.17L171.06 100.63H139.89L174.73 4.38ZM211.39 68.73 196.42 21.15H195.81L181.14 68.73H211.39ZM284.42 78.35V26.65Q284.42 15.38 297.11 9.19Q309.79 3.0 333.93 3.0Q358.07 3.0 370.75 9.19Q383.43 15.38 383.43 26.65V36.83H351.65V25.69Q351.65 16.75 334.84 16.75Q318.04 16.75 318.04 25.69V79.45Q318.04 88.25 334.84 88.25Q351.65 88.25 351.65 79.45V64.74H383.43V78.35Q383.43 89.63 370.75 95.81Q358.07 102.0 333.93 102.0Q309.79 102.0 297.11 95.81Q284.42 89.63 284.42 78.35ZM418.87 4.38H452.48V43.56H488.54V4.38H522.15V100.63H488.54V57.31H452.48V100.63H418.87V4.38ZM562.49 4.38H613.21Q639.18 4.38 651.1 9.81Q663.02 15.24 663.02 26.51V30.36Q663.02 37.79 657.67 42.46Q652.32 47.14 641.32 49.2V49.48Q666.38 53.33 666.38 69.55V77.8Q666.38 88.94 653.39 94.78Q640.41 100.63 615.35 100.63H562.49V4.38ZM609.24 43.56Q619.32 43.56 624.36 41.23Q629.41 38.89 629.41 33.39V28.03Q629.41 22.8 625.28 20.46Q621.16 18.13 612.29 18.13H596.1V43.56H609.24ZM615.35 86.88Q624.21 86.88 628.49 84.74Q632.77 82.61 632.77 77.39V69.0Q632.77 62.4 627.73 59.86Q622.68 57.31 611.07 57.31H596.1V86.88H615.35ZM701.21 4.38H734.83V100.63H701.21V4.38ZM775.16 4.38H808.77V86.88H864.08V100.63H775.16V4.38ZM895.55 4.38H946.89Q971.94 4.38 984.47 10.43Q997.0 16.48 997.0 28.16V76.84Q997.0 88.53 984.47 94.58Q971.94 100.63 946.89 100.63H895.55V4.38ZM946.28 86.88Q954.53 86.88 958.96 84.68Q963.39 82.48 963.39 77.53V27.48Q963.39 22.53 958.96 20.33Q954.53 18.13 946.28 18.13H929.16V86.88H946.28Z"/><use href="#word" id="shine"/></svg><div class="line"><span>Residue</span><span>19.12.26 — 23:59</span></div></div>
+<footer><svg class="swipeDemo" viewBox="0 0 124 48" fill="none" aria-hidden="true"><path d="M8 35C39 35 38 10 69 14S99 30 116 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" pathLength="1"/><circle cx="8" cy="35" r="5" fill="#ff601f"/></svg><div class="gesture" role="status" aria-live="polite"><span class="desk">Move to reveal · Click anywhere to enter</span><span class="mobile">Swipe to reveal</span></div><button id="skip" class="entry-action">Enter club ↗</button></footer><div id="cursor" hidden></div></section>
+<main hidden><aside>
+<div class="poster">NACHBILD / RESIDUE 01<strong>19.12.26</strong>Berlin · Secret location</div>
+<section class="mapcard" aria-label="Club map">
+<div class="line"><h2>Club map</h2><button id="enlarge" aria-label="Expand club map">Expand ↗</button></div>
+<div class="floors"><button>01 Ground</button><button>02 Upper</button><button>Yard</button></div><div class="plan"></div><div class="mapdetail"><div class="line"><b id="zoneName"></b><button id="goRoom">Lineup ↗</button></div><p id="zoneText" aria-live="polite"></p></div>
+</section>
+<div class="address"><strong>€25 entry · 21+ · Cash only</strong><p>Bring your valid original passport. Photos, scans and copies are not accepted.</p><p>Berlin · Secret location. Your reservation email includes the address. Pay at the door.</p><small>Concept only · No tickets or emails issued</small><a style="display:flex;align-items:center;min-height:44px;margin-top:12px;color:#ff601f" href="../portfolio/">↖ Anfisa Solodovnikova</a></div>
+</aside>
+
+<div id="program"><div class="line"><span><i></i>€25 · 21+ · Cash only</span><button id="mapLink">Club map ↗</button></div><h1>Residue</h1>
+<div class="switch"><button aria-pressed="true">Lineup</button><button aria-pressed="false">Club guide</button></div><div id="music"><nav><button aria-pressed="true">Halle 01</button><button aria-pressed="false">Studio 02</button><button>Garden</button></nav>
+<button id="listen">▷ Enable previews</button>
+<div id="schedule"></div></div>
+<section id="guide" hidden><p class="cash">21+ · €25 cash</p>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule0"><span>Entry &amp; passport</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M7 5L22 2V5M6 5H25V29H6ZM12 25H19"/><path pathLength="1" d="M21 15A5.5 5.5 0 1 1 10 15A5.5 5.5 0 1 1 21 15M10 15H21M15.5 10Q11 15 15.5 20Q20 15 15.5 10"/></svg></button><div class="note" inert aria-hidden="true" id="rule0"><div><p><strong>21 or older at entry.</strong> Bring your valid, original passport. Staff check your date of birth and photo at the door. No other ID, photos, screenshots, scans or photocopies are accepted.</p><p>Doors open Saturday, 19 December at 23:59. The last garden set ends Sunday, 20 December at 14:00. All times are local to Berlin.</p></div></div></div>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule1"><span>Prices &amp; payment</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M2 8H30V25H2ZM6 16H7M25 16H26"/><path pathLength="1" d="M20 16.5A4 5 0 1 1 12 16.5A4 5 0 1 1 20 16.5"/></svg></button><div class="note" inert aria-hidden="true" id="rule1"><div><p>€25 per person at the door covers both floors and the garden. Drinks are extra. The cloakroom costs €3 per item. Keep your numbered tag.</p><p>Cash only throughout the club. No cards, phone payments or ATM on site.</p></div></div></div>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule2"><span>Finding the club</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M16 29C13 25 6 19 6 12A10 10 0 0 1 26 12C26 19 19 25 16 29Z"/><path pathLength="1" d="M19 12A3 3 0 1 1 13 12A3 3 0 1 1 19 12"/></svg></button><div class="note" inert aria-hidden="true" id="rule2"><div><p>Check your reservation email for the Berlin address and walking directions. Please keep the location private. Payment is at the door.</p></div></div></div>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule3"><span>Two floors &amp; a courtyard</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M2 27H9V20H16V13H23V6H30"/><path pathLength="1" d="M4 15L14 5M6 5H14V13"/></svg></button><div class="note" inert aria-hidden="true" id="rule3"><div><p>Leave your coat near the entrance. Turn left for Halle 01 or take the stairs up to Studio 02. The garden opens at 08:00 on Sunday. The last record plays at 14:00.</p></div></div></div>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule4"><span>Phones &amp; privacy</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M4 10H2V25H19M25 25H30V10H23L20 6H12L10 9M12 16A5 5 0 0 0 18 22M21 17A5 5 0 0 0 16 12"/><path pathLength="1" d="M3 3L29 29"/></svg></button><div class="note" inert aria-hidden="true" id="rule4"><div><p>No photography or recording, including in the yard. Leave the camera stickers on until you exit.</p></div></div></div>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule5"><span>Water, toilets &amp; access</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M16 2C14 7 6 15 6 19A10 10 0 0 0 26 19C26 15 18 7 16 2Z"/><path pathLength="1" d="M11 19Q11 23 15 24"/></svg></button><div class="note" inert aria-hidden="true" id="rule5"><div><p>Ask either bar for water. Toilets are marked WC 01, 02 and 03 on the plan. The ground floor has an accessible toilet. Studio 02 is upstairs, with stair access only.</p></div></div></div>
+<div class="act rule"><button class="set" aria-expanded="false" aria-controls="rule6"><span>Care &amp; consent</span><svg class="symbol" aria-hidden="true" viewBox="0 0 32 32"><path d="M16 28L4 16C-3 6 10 0 16 10C22 0 35 6 28 16Z"/><path pathLength="1" d="M3 17H10L13 13L16 21L19 15L21 17H29"/></svg></button><div class="note" inert aria-hidden="true" id="rule6"><div><p>Ask before touching anyone. If you feel uncomfortable or need help, talk to the team at either bar. For a quiet break, try the listening room upstairs.</p></div></div></div></section><div class="bottom line"><button id="preview">View poster ↗</button><button id="save">Save PNG ↓</button></div><small>Fictional club · Design study · Anfisa Solodovnikova</small></div></main><dialog aria-label="Club map"></dialog>
+<dialog id="print" aria-label="Residue poster">
+<div class="line"><button id="closePrint">Close ×</button><button id="download">Save PNG ↓</button></div>
+<img loading="lazy" src="Nachbild-Residue-01.png" width="2160" height="3240" alt="Nachbild Residue 01, Berlin, 19 December 2026. All fifteen sets across Halle 01, Studio 02 and Garden. Full timetable in Lineup."></dialog>
+<style>
+@keyframes rise{from{clip-path:inset(100% 0 0);translate:0 40px}to{clip-path:inset(-5%);translate:0}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes drift{to{transform:scale(1.09) translateX(-1%)}}
+.title svg,.set,h1{animation:rise .85s cubic-bezier(.16,.85,.23,1) both}.poster{animation:sweep 1s cubic-bezier(.2,.8,.25,1) both}.poster{transition:filter .6s}.poster.alt{filter:grayscale(1) invert(1)}#entry{background:#090909}#entry:before{content:'';position:absolute;inset:-2%;background:url(night.jpg) center/cover;animation:drift 10s ease-in-out infinite alternate}#entry:before{animation:drift 10s ease-in-out infinite alternate,sweep 1.15s ease-out both}.title{transition:scale 1s,opacity .6s;transform-origin:50% 0}.done .title{scale:1.35;opacity:0}.done canvas,.done .hint,.done footer{opacity:0;transition:opacity .45s}.set{transition:color .25s,padding-left .35s}.set:hover{color:var(--red)}
+#entry,body{background:#000}#entry:before{animation:drift 10s ease-in-out infinite alternate;filter:contrast(1.25) brightness(.84)}
+.title svg{fill:url(#ink);stroke:#818181;transition:translate .24s ease-out}
+#shine{fill:url(#light);stroke:url(#light)}
+.title .line{color:#b4b4b4}.hint{transition:opacity .45s}
+#entry.started .hint{opacity:0}
+#cursor{width:88px;height:88px;background:radial-gradient(circle,#ff491e30,transparent 70%);transition:width .25s,height .25s}
+#cursor:after,.hint:before{content:'';position:absolute;border:1px solid var(--red);border-radius:50%;inset:0;animation:ring 2.4s infinite ease-out}
+@keyframes ring{from{transform:scale(.8);opacity:.85}to{transform:scale(1.8);opacity:0}}
+.hint:before{width:64px;height:64px;left:calc(50% - 33px);top:-16px;animation-duration:2.9s}
+.hint svg{margin-bottom:26px;width:78px}
+#entry.pressed #cursor{width:132px;height:132px}
+#entry.done:before{filter:brightness(.62)}
+@media(max-height:500px){.hint:before{display:none}}
+.act{border-top:1px solid #353535}.act .set{border:0;width:100%;text-align:left;text-transform:none;min-height:56px}.act .set span{font-size:clamp(22px,2.4vw,48px)}
+.act .set:after{content:'';margin-left:auto;transition:rotate .35s;color:var(--red)}
+.act.open .set:after{rotate:0deg;background-size:100% 2px,0 0}.act.open .set{color:var(--red)}
+.note{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.25,1),opacity .3s;opacity:0}
+.open .note{grid-template-rows:1fr;opacity:1}.note>div{overflow:hidden}.note p{font:normal clamp(15px,1.15vw,19px)/1.4 Arial,sans-serif;max-width:42ch;text-transform:none;color:#ccc;margin:8px 0 20px}.note b{color:var(--red);display:block;padding-top:4px}
+.act .set:focus-visible{outline:1px dashed var(--red);outline-offset:2px}
+@media(max-width:720px){.act .set{gap:14px}.act .set span{font-size:22px}}
+</style>
+<script>
+const $=s=>document.querySelector(s),entry=$('#entry'),main=$('main'),c=$('canvas'),g=c.getContext('2d'),dot=$('#cursor'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clock(){$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Berlin'})}clock();setInterval(clock,1000)
+const light=$('#light'),title=$('.title svg');
+let fade=0,frame=0,px,py,hold,mask;
+function afterglow(){
+ frame=0;if(busy||entry.hidden)return;
+ const elapsed=performance.now()-fade;
+ if(!reduce&&elapsed>180&&!(entry.classList.contains('touch')&&entry.classList.contains('ready'))){
+ g.save();g.globalCompositeOperation='source-over';g.globalAlpha=.023;g.fillStyle=mask;g.fillRect(0,0,w,h);g.restore()
+ }
+ if(elapsed<2600&&!reduce&&!(entry.classList.contains('touch')&&entry.classList.contains('ready')))frame=requestAnimationFrame(afterglow)
+}
+function initGlow(){entry.classList.remove('pressed');entry.classList.toggle('started',entry.classList.contains('ready'));title.style.translate='';light.setAttribute('gradientTransform','translate(-400 40)');dot.hidden=true}
+let last,score=0,busy=false,w,h;
+function init(){
+w=c.width=innerWidth;h=c.height=innerHeight;last=null;
+const tile=document.createElement('canvas');tile.width=tile.height=220;let t=tile.getContext('2d'),p=t.createImageData(220,220);
+for(let k=0;k<p.data.length;k+=4){p.data[k]=p.data[k+1]=p.data[k+2]=Math.random()**5*10;p.data[k+3]=255}t.putImageData(p,0,0);mask=g.createPattern(tile,'repeat');g.fillStyle=mask;g.fillRect(0,0,w,h);
+g.globalCompositeOperation='destination-out';initGlow()
+}
+init();addEventListener('resize',()=>{if(!entry.hidden&&(w!==innerWidth||h!==innerHeight)){resetPress();init()}})
+const promptTouch=$('.gesture .mobile');
+function progress(n){
+ score=Math.min(100,n);
+ entry.classList.toggle('ready',score>=100);
+ promptTouch.textContent=score>=100?'Tap anywhere to enter':score>0?'Keep swiping':'Swipe to reveal';
+}
+function readyTouch(){
+ entry.classList.add('touch');
+}
+if(matchMedia('(pointer:coarse),(max-width:700px)').matches)readyTouch();
+function enter(){if(busy||entry.hidden)return;clearInterval(hold);busy=true;progress(100);entry.classList.add('done');dot.hidden=true;
+setTimeout(()=>{
+ entry.hidden=true;busy=false;main.hidden=false;
+ $('#again').hidden=false;$('.logo').hidden=true;render(0);
+ rooms[0].focus({preventScroll:true})
+},reduce?0:450)}
+function mark(e){
+if(busy||e.target!==c||e.isPrimary===false)return;
+const x=px=e.clientX,y=py=e.clientY,down=e.type==='pointerdown';
+if(down){
+ c.setPointerCapture(e.pointerId);entry.classList.add('pressed');clearInterval(hold);
+ hold=setInterval(()=>{if(!busy)mark({target:c,clientX:px,clientY:py,type:'hold'})},50)
+}
+const held=e.type==='hold',d=last?Math.hypot(x-last.x,y-last.y):0;
+if(!down&&!held&&!last){last={x,y};dot.hidden=false;dot.style.left=x+'px';dot.style.top=y+'px';return}
+let r=Math.min(220,Math.max(102,w*.145))*(held?1+score/85:1);
+dot.hidden=false;dot.style.left=x+'px';dot.style.top=y+'px';
+const box=title.getBoundingClientRect();
+light.setAttribute('gradientTransform','translate('+((x-box.left)/box.width*1000)+' '+(52+(y-h*.5)/h*130)+')');
+if(!reduce&&!entry.classList.contains('touch'))title.style.translate=((x/w-.5)*18)+'px '+((y/h-.5)*14)+'px';
+let steps=Math.max(1,Math.ceil(d/25));
+for(let n=1;n<=steps;n++){
+let f=n/steps,a=x+((last?.x??x)-x)*(1-f),b=y+((last?.y??y)-y)*(1-f);
+let grad=g.createRadialGradient(a,b,0,a,b,r);grad.addColorStop(0,'#000');grad.addColorStop(.52,'#0009');grad.addColorStop(1,'#0000');g.fillStyle=grad;g.fillRect(a-r,b-r,r*2,r*2);
+g.fillStyle='#0007';for(let j=0;j<20;j++)g.fillRect(a-r*Math.random(),b+r*(Math.random()*2-1),r*Math.random(),1)}
+last={x,y};fade=performance.now();if(!frame)frame=requestAnimationFrame(afterglow);
+if(score<100&&!held&&d>0&&(!entry.classList.contains('touch')||press?.drag))
+ progress(score+d*100/Math.min(96,Math.min(w,h)*.19));
+}
+let press=null;
+function resetPress(){press=null;clearInterval(hold);last=null;dot.hidden=true;entry.classList.remove('pressed')}
+c.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||busy)return;
+ if(e.pointerType==='touch'||innerWidth<=700)readyTouch();
+ press={allowed:!entry.classList.contains('touch')||score>=100,x:e.clientX,y:e.clientY,id:e.pointerId,time:e.timeStamp,drag:false};
+ last=null;mark(e)
+};
+function moved(e){return Math.hypot(e.clientX-press.x,e.clientY-press.y)>10}
+c.onpointermove=e=>{
+ if(press&&press.id===e.pointerId&&moved(e))press.drag=true;
+ mark(e)
+};
+c.onpointerup=e=>{
+ if(!press||e.pointerId!==press.id)return;
+ const tap=press.allowed&&!press.drag&&!moved(e)&&e.timeStamp-press.time<550;
+ resetPress();if(tap)enter()
+};
+c.onpointercancel=c.onlostpointercapture=resetPress;
+c.onpointerleave=()=>{if(!press)resetPress()};
+window.addEventListener('blur',resetPress);
+$('#skip').onclick=e=>{if(!e.detail||!entry.classList.contains('touch')||score>=100)enter()};
+$('#again').onclick=()=>{if(busy)return;resetPress();cancelAnimationFrame(frame);frame=0;mute();window.scrollTo(0,0);$('#again').hidden=true;$('.logo').hidden=false;main.hidden=true;entry.hidden=false;entry.style.opacity=1;entry.classList.remove('done');entry.classList.remove('ready');progress(0);init();entry.focus({preventScroll:true})}
+let artists=[['Eda Voss','Signal Ruin','Kern 88','Nara Void','UV Method','Sila Kern'],['Vera Coil','Low Memory','Una Flux','Rosa FM','Mika Silt','Dusk Unit']],rooms=[...document.querySelectorAll('nav button')];
+const notes=[
+[['Dub techno','A low kick keeps time while two short chords echo across the stereo field. The longer echo lands a quarter beat later on the right.'],
+['Industrial techno','The fastest cut in Halle 01. A saturated kick drives four sharp, metallic synth hits per bar.'],
+['Acid techno','A ten-note pattern starts in the first bar. Its tone shifts on every pass, even when the bass drops out.'],
+['Broken techno','The kick alternates between four and five hits a bar. A six-note synth figure keeps its own steady spacing.'],
+['Broken beat','Listen for the gaps between the heavy kicks. Short metallic taps answer a three-note synth phrase.'],
+['Deep techno','Two long chord swells drift over a steady kick. At 126 BPM this is the slowest set in Halle 01.']],
+[['Chicago house','Four syncopated chord stabs come in straight away. The bass moves up three semitones, then dips below its starting note.'],
+['Electro','A wiry five-note lead bounces between the speakers over a broken kick and clipped percussion.'],
+['Percussive house','Metallic taps cut across a straight kick. A short synth note lands every third sixteenth, slipping past the beat.'],
+['House','Three bright chords per bar sit over a swung bass pattern. The middle of the loop leaves a bar of space in the low end.'],
+['Ambient breaks','Long chords float over an uneven kick. A slower layer of synths swells and recedes every two bars.'],
+['Deep house','Four offbeat chords and a loose bassline slow the upstairs room to 116 BPM before closing.']],
+[['Minimal house','The garden opens with a four-beat kick and a bass phrase that jumps up a fifth on its second note.'],
+['Microhouse','Short, sharply cut chords answer the bass. A second echo arrives on the right, twice as late as the first.'],
+['Deep house','Two soft chords land in each active bar. The kick takes a full bar off halfway through the loop.']]];
+artists.push(['Loop Field','Osa Minor','Day Shift']);
+const switches=[...document.querySelectorAll('.switch button')];
+const rules=[...document.querySelectorAll('#guide .rule')];
+let lockedRule=null;
+function revealRule(selected){
+ for(const row of rules){
+  const open=row===selected;
+  row.classList.toggle('open',open);
+  row.firstElementChild.setAttribute('aria-expanded',open);
+  row.lastElementChild.setAttribute('aria-hidden',!open);
+  row.lastElementChild.inert=!open
+ }
+}
+for(const row of rules){
+ row.onpointerenter=e=>{if(e.pointerType==='mouse'&&!lockedRule)row.hoverId=setTimeout(()=>{if(!lockedRule&&row.matches(':hover'))revealRule(row)},150)};
+ row.onpointerleave=()=>{clearTimeout(row.hoverId);if(!lockedRule)revealRule(null)};
+ row.firstElementChild.onclick=()=>{clearTimeout(row.hoverId);lockedRule=lockedRule===row?null:row;revealRule(lockedRule)};
+ row.firstElementChild.onkeydown=e=>{if(e.key==='Escape'){lockedRule=null;revealRule(null)}}
+}
+function panel(guide){lockedRule=null;revealRule(null);switches.forEach((b,j)=>b.setAttribute('aria-pressed',j===Number(guide)));$('#music').hidden=guide;$('#guide').hidden=!guide;if(guide)mute()}
+switches.forEach((b,i)=>b.onclick=()=>panel(i===1));
+function render(i){panel(false);stopClip();currentRoom=i;zone(i);$('.poster').dataset.room=i;
+ rooms.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('.poster').classList.toggle('alt',!!i);
+ const list=$('#schedule');let pinned=null;
+ list.innerHTML=artists[i].map((name,k)=>'<div class="act"><button class="set" aria-expanded="false" aria-controls="note'+k+'" style="animation-delay:'+k*.075+'s"><time>'+(i===2?['08:00','10:00','12:00']:['23:59','02:00','04:00','06:00','08:00','10:00'])[k]+'</time><span>'+name+'</span><small>'+notes[i][k][0]+'</small></button><div class="note" aria-hidden="true" id="note'+k+'"><div><b>'+notes[i][k][0]+'</b><p>'+notes[i][k][1]+'</p><button class="audition" data-n="'+(i*6+k)+'">▶ Play loop</button></div></div></div>').join('');
+ const show=el=>{for(let row of list.children){let open=row===el;row.classList.toggle('open',open);row.firstChild.setAttribute('aria-expanded',open);row.lastChild.setAttribute('aria-hidden',!open);row.lastChild.inert=!open}};
+ show(null);statusAudio();
+ for(let row of list.children){
+ const play=row.querySelector('.audition'),id=Number(play.dataset.n);
+ play.onclick=()=>{pinned=row;if(active===id){stopClip()}else{enabled=true;playClip(id)}};
+ row.onpointerenter=e=>{if(e.pointerType==='mouse'&&!pinned)row.hoverId=setTimeout(()=>{if(!pinned&&row.matches(':hover')&&row.isConnected){show(row);if(enabled)playClip(id)}},150)};
+ row.onpointerleave=()=>clearTimeout(row.hoverId);
+ row.firstChild.onclick=()=>{pinned=pinned===row?null:row;show(pinned);if(!pinned)stopClip();else if(enabled&&active!==id)playClip(id)};
+ row.firstChild.onkeydown=e=>{if(e.key==='Escape'){pinned=null;show(null);stopClip()}}
+ }
+ list.onpointerleave=()=>{show(pinned);if(!pinned)stopClip()}
+}
+rooms.forEach((b,i)=>b.onclick=()=>render(i))
+const player=new Audio(),bpm=[128,142,136,135,138,126,122,132,126,124,118,116,119,122,120];
+player.loop=true;player.volume=.56;
+let active=-1,currentRoom=0,enabled=false,lastTrack=-1;
+function statusAudio(){
+ $('#label').textContent=enabled?'Sound on':'Sound off';$('#audio').setAttribute('aria-pressed',enabled);
+ $('.wave').classList.toggle('playing',active>=0);
+ $('#listen').textContent=enabled?(active>=0?'◼ '+artists[Math.floor(active/6)][active%6]+' · '+bpm[active]+' BPM · Mute':'Mute previews'):'▷ Enable previews';
+ document.querySelectorAll('.audition').forEach(b=>{let yes=Number(b.dataset.n)===active;b.textContent=(yes?'Ⅱ Pause':'▶ Play loop')+' · '+bpm[Number(b.dataset.n)]+' BPM';b.closest('.act').classList.toggle('playingNow',yes)})
+}
+function stopClip(){player.pause();active=-1;statusAudio()}
+function mute(){enabled=false;stopClip()}
+function playClip(n){if(active===n)return;if(lastTrack!==n){player.src='audio/set-'+n+'.mp3';lastTrack=n}active=n;statusAudio();player.play().catch(()=>{if(active===n){mute();$('#listen').textContent='Tap to retry audio'}})}
+$('#listen').onclick=$('#audio').onclick=()=>{if(enabled)mute();else{enabled=true;playClip(entry.hidden?Number($('.open .audition')?.dataset.n??currentRoom*6):0)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mute()});
+const floors=[
+[['Halle 01',12,12,249,167,'Main floor. Follow the corridor left for techno and broken beats.',0],['Stairs ↑',338,12,130,67,'Up to Studio 02, the gallery and the listening room.',1],['WC 01',338,93,130,79,'Ground floor toilets. Accessible WC at the end of the row.'],['Bar 01',12,217,96,84,'Water and drinks beside the cloakroom. Cash only.'],['Cloakroom',120,217,142,84,'€3 per item. Keep your numbered tag to collect your belongings.'],['Yard ↗',338,217,130,84,'Through the double doors for morning sets and fresh air.',2],['Door',267,253,66,50,'21+ · €25 cash per person. Valid original passport only. No photos or copies. Cover your camera here.']],
+[['Studio 02',12,12,247,153,'Upstairs dance floor. Swinging house, electro and acid.',1],['Stairs ↓',338,12,130,67,'Down to Halle 01, cloakroom and the garden exit.',0],['WC 02',338,93,130,79,'Upstairs toilets. Accessible WC on the ground floor.'],['Gallery',12,217,140,84,'A balcony overlooking the main floor.'],['Bar 02',164,217,98,84,'Short drinks and water. Cash only.'],['Listening',338,217,130,84,'Low volume, soft seating. Take a break from the floor.']],
+[['Garden',12,12,249,166,'Sunday · 08:00–14:00. Three outdoor sets under the canopy.',2],['WC 03',338,12,130,70,'Outdoor toilets beside the pergola.'],['Coffee',338,96,130,76,'Coffee and breakfast from 08:00. Cash only.'],['Benches',12,217,165,84,'Shared tables under the trees.'],['Inside ↙',201,248,117,53,'Back to the entrance hall and cloakroom.',0],['Pergola',338,217,130,84,'Covered seating next to the garden bar.']]];
+let selected=0,floor=0,groundStart=6;
+const floorTabs=[...document.querySelectorAll('.floors button')];
+function zone(index,area=0,from=6){if(index===0)groundStart=from;
+ floor=index;selected=area;
+ const items=floors[floor],dest=items[area],yard=floor===2;
+ floorTabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+ // Each threshold sits outside its room. All paths share a clear corridor.
+ const ports=[[[261,136],[338,46],[338,133],[60,217],[191,217],[402,217],[300,253]],
+ [[259,125],[338,46],[338,133],[82,217],[213,217],[402,217]],
+ [[261,128],[338,47],[338,135],[95,217],[260,248],[402,217]]];
+ const point=j=>ports[index][j];
+ const origin=[groundStart,1,4][index];
+ const join=([x,y])=>y>=217?[x,195]:[300,y];
+ const a=point(origin),b=point(area),u=join(a),v=join(b);
+ const corners=u[0]===v[0]||u[1]===v[1]?[]:[[300,195]];
+ const route=area===origin?'':'M'+[a,u,...corners,v,b].filter((pt,k,all)=>!k||pt.join()!=all[k-1].join()).map(pt=>pt.join(' ')).join('L');
+ $('.plan').innerHTML='<svg viewBox="0 0 480 314" aria-hidden="true"><defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="#303030" fill="none"/></pattern></defs><rect width="480" height="314" fill="url(#grid)"/><g stroke="#aaa" fill="none"><path stroke-width="3" d="M266 311H4V4H476V311H328"/>'+items.map(([name,x,y,w,h],j)=>'<path fill="'+(j===area?'#ff601f':'#161616')+'" stroke="'+(j===area?'#ff601f':'#777')+'" stroke-width="2" d="M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z"/>').join('')+'<g stroke="'+(area===0?'black':'white')+'"><path stroke-width="5" d="M74 34H198"/><path d="M91 41H181 M28 60v20m0 22v20m214-62v20m0 22v20"/></g>'+(yard?'':'<path d="M346 70h10v-6h10v-6h10v-6h10v-6h10v-6h10v-6h10v-6h10v-6h10" stroke="#aaa"/>')+'<path stroke-width="3" d="M346 115v-15h27v15m7 0v-15h27v15m7 0v-15h27v15"/><path d="M20 284H100M20 293H100M346 290H459"/><path id="route" stroke-width="3" stroke="#ff601f" stroke-linejoin="round" stroke-linecap="round" d="'+route+'"/></g></svg>'+items.map(([name,x,y,w,h],j)=>'<button class="zone '+(!yard&&j===1?'stairs':'')+'" aria-pressed="'+(j===area)+'" style="left:'+100*x/480+'%;top:'+100*y/314+'%;width:'+100*w/480+'%;height:'+100*h/314+'%"><span>'+name+'</span></button>').join('');
+ document.querySelectorAll('.zone').forEach((b,j)=>b.onclick=()=>{zone(index,j,groundStart);document.querySelectorAll('.zone')[j].focus({preventScroll:true})});
+ document.querySelectorAll('.zone').forEach((el,j)=>{if(items[j][0].includes('↗')||items[j][0].includes('↙'))el.setAttribute('aria-label',j===5?'Garden entrance':'Club entrance')});
+ const stair=!yard&&area===1;$('#zoneName').textContent=dest[0].replace(/[↑↓↗↙]/g,'').trim();$('#zoneText').textContent=dest[5];$('#goRoom').hidden=dest[6]===undefined;
+ $('#goRoom').textContent=area===0?'Lineup ↗':stair?(index===0?'Go upstairs ↑':'Go downstairs ↓'):'Go there ↗'
+}
+floorTabs.forEach((btn,j)=>btn.onclick=()=>zone(j));
+const dialog=$('dialog'),card=$('.mapcard');let mapTrigger;
+function closePlan(){if(!dialog.open)return;dialog.close();$('.address').before(card);$('#enlarge').textContent='Expand ↗';$('#enlarge').ariaLabel='Expand club map';mapTrigger?.focus({preventScroll:true})}
+function expand(e){if(dialog.open)return closePlan();mapTrigger=e.currentTarget;dialog.append(card);$('#enlarge').textContent='Close ×';$('#enlarge').ariaLabel='Close club map';dialog.showModal()}
+dialog.oncancel=e=>{e.preventDefault();closePlan()};dialog.onclick=e=>{if(e.target===dialog)closePlan()};
+$('#enlarge').onclick=$('#mapLink').onclick=expand;
+$('#goRoom').onclick=()=>{const dest=floors[floor][selected][6];if(selected!==0){zone(dest,0,floor===1?1:5);return}closePlan();render(dest);$('#program').scrollIntoView({behavior:reduce?'instant':'smooth'});rooms[dest].focus({preventScroll:true})};
+const posterDialog=$('#print');
+$('#preview').onclick=()=>posterDialog.showModal();
+$('#closePrint').onclick=()=>posterDialog.close();
+posterDialog.onclick=e=>{if(e.target===posterDialog)posterDialog.close()};
+$('#save').onclick=$('#download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href='Nachbild-Residue-01.png';link.download='Nachbild-Residue-01.png';
+ document.body.append(link);link.click();link.remove()
+};
+const shapes={"←":"M21 12H3M11 4L3 12l8 8","→":"M3 12h18M13 4l8 8-8 8","↗":"M5 19L19 5M5 5h14v14","↖":"M19 19L5 5M5 19V5h14","↑":"M12 21V3M4 11l8-8 8 8","↓":"M12 3v18M4 13l8 8 8-8","×":"M5 5l14 14M5 19L19 5","Ⅱ":"M8 5v14M16 5v14","▶":"M6 4l13 8-13 8Z","↙":"M19 5L5 19M5 5v14h14","↶":"M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2","∞":"M12 12C9 7 8 6 6 6C0 6 0 18 6 18S15 6 18 6C24 6 24 18 18 18C16 18 15 17 12 12","◼":"M6 6h12v12H6z","▷":"M6 4l13 8-13 8Z"};
+function alignIcons(button){
+ if(!button)return;
+ const walk=document.createTreeWalker(button,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walk.nextNode())if(Array.from(walk.currentNode.data).some(x=>shapes[x]))nodes.push(walk.currentNode);
+ for(const node of nodes){
+ const box=document.createDocumentFragment();
+ for(const part of node.data.split(/([←→↗↖↑↓×Ⅱ▶↙↶∞◼▷])/u)){
+ if(!part)continue;
+ if(!shapes[part]){box.append(part);continue}
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','ui-icon');svg.setAttribute('aria-hidden','true');
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',shapes[part]);svg.append(path);box.append(svg)
+ }
+ node.replaceWith(box)
+ }
+}
+document.querySelectorAll('button').forEach(alignIcons);
+new MutationObserver(records=>{
+ for(const rec of records){
+ if(!rec.addedNodes.length)continue;
+ alignIcons(rec.target.closest('button'));
+ for(const node of rec.addedNodes)if(node.nodeType===1){if(node.matches('button'))alignIcons(node);node.querySelectorAll('button').forEach(alignIcons)}
+ }
+}).observe(document.body,{subtree:true,childList:true});
+</script></html>

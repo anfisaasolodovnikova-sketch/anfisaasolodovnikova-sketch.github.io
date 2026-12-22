@@ -240,7 +240,7 @@ const projects=[
 ['KRAI','Custom jewellery','ring','shot0.webp','morrow','Design a ring. Shape the band, choose a setting and place each stone by hand.'],
 ['Flip','Digital banking','card','card.png','flip','A banking sandbox for trying out currency exchange, stocks, savings and credit cards.'],
 ['Rook Arcade','Pocket games','pad','0.webp','echo','Meet the characters, pick one of three games and try to beat your best score.']
-].map(([name,type,obj,img,key,desc],i)=>({name,type,obj,img:'assets/'+img,key,desc,num:'0'+(i+1),url:i?'https://anfisaasolodovnikova-sketch.github.io/'+key+'/'+({talay:'?v=mobile24',morrow:'?v=krai-mobile24',flip:'?v=mobile24',echo:'?v=mobile24'}[key]||''):'https://nachbild-residue.tastyox4.chatgpt.site/'}))
+].map(([name,type,obj,img,key,desc],i)=>({name,type,obj,img:'assets/'+img,key,desc,num:'0'+(i+1),url:i?'https://anfisaasolodovnikova-sketch.github.io/'+key+'/'+({talay:'?v=mobile24',morrow:'?v=krai-mobile24',flip:'?v=mobile24',echo:'?v=mobile24'}[key]||''):'https://anfisaasolodovnikova-sketch.github.io/nachbild/'}))
 function clock(){ $('time').textContent='BCN  '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'})}
 clock();setInterval(clock,10000);$('#bio').onclick=()=>$('dialog').showModal();$('#exit').onclick=()=>$('dialog').close()
 let z=10
